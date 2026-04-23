@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snip Barbershop — York</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Helvetica Neue',sans-serif;background:#0a0a0a;color:#f0f0f0;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 50px;display:flex;justify-content:space-between;align-items:center;transition:background .4s}
+nav.scrolled{background:rgba(10,10,10,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,60,40,.2)}
+nav .logo{font-size:1.6rem;font-weight:900;color:#fff;letter-spacing:4px;text-transform:uppercase}
+nav .logo span{color:#ff3c28}
+nav .logo small{display:block;font-size:.58rem;letter-spacing:5px;color:#555;font-weight:400;text-transform:uppercase}
+nav ul{list-style:none;display:flex;gap:28px}
+nav ul a{color:#888;text-decoration:none;font-size:.78rem;letter-spacing:2px;text-transform:uppercase}
+nav ul a:hover{color:#ff3c28}
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:-20%;background:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600')center/cover;will-change:transform;filter:brightness(.25) saturate(.8)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.98) 35%,rgba(10,10,10,.3))}
+.hero-content{position:relative;z-index:2;padding:0 80px;max-width:700px}
+.eyebrow{font-size:.68rem;letter-spacing:7px;text-transform:uppercase;color:#ff3c28;margin-bottom:22px;opacity:0;transform:translateX(-40px)}
+h1.hero-h{font-size:clamp(4rem,10vw,9rem);font-weight:900;line-height:.88;letter-spacing:-5px;margin-bottom:25px;opacity:0;transform:translateX(-80px)}
+h1.hero-h span{color:#ff3c28}
+.hero-p{color:#555;font-size:.95rem;max-width:400px;line-height:1.8;margin-bottom:35px;opacity:0;transform:translateX(-40px)}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:35px;opacity:0}
+.pill{background:rgba(255,60,40,.1);border:1px solid rgba(255,60,40,.3);color:#ff3c28;padding:6px 16px;border-radius:2px;font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+.cta{display:inline-block;background:#ff3c28;color:#fff;padding:14px 45px;text-decoration:none;font-weight:900;font-size:.82rem;letter-spacing:3px;text-transform:uppercase;opacity:0;transform:translateY(20px)}
+/* SERVICES */
+.services{background:#050505;padding:120px 0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 60px;width:100%}
+.sec-hdr{text-align:center;margin-bottom:70px}
+.label{font-size:.6rem;letter-spacing:6px;text-transform:uppercase;color:#ff3c28;margin-bottom:15px}
+.sec-hdr h2{font-size:2.8rem;font-weight:900;letter-spacing:-2px}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+.svc{background:#0a0a0a;padding:45px 40px;opacity:0;transform:translateY(60px)}
+.svc .bar{width:35px;height:4px;background:#ff3c28;margin-bottom:20px}
+.svc h3{font-size:1.3rem;font-weight:900;letter-spacing:-1px;margin-bottom:10px}
+.svc p{color:#444;font-size:.85rem;line-height:1.7;margin-bottom:25px}
+.svc ul{list-style:none}
+.svc ul li{padding:11px 0;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between;font-size:.88rem}
+.svc ul li .p{color:#ff3c28;font-weight:700}
+/* HOURS */
+.hours{background:#0a0a0a;padding:100px 0;text-align:center}
+.hrs{max-width:600px;margin:60px auto 0;display:grid;gap:3px}
+.hr{background:#050505;padding:20px 35px;display:flex;justify-content:space-between;align-items:center;opacity:0;transform:translateX(-50px)}
+.hr h3{font-size:1rem;font-weight:700}
+.hr .t{color:#ff3c28;font-weight:700}
+/* CTA */
+.cta-section{background:#ff3c28;padding:100px 0;text-align:center}
+.cta-section h2{font-size:4rem;font-weight:900;letter-spacing:-3px;color:#fff;margin-bottom:15px;opacity:0;transform:scale(.8)}
+.cta-section p{color:rgba(255,255,255,.7);margin-bottom:30px}
+.cta-section a{display:inline-block;background:#fff;color:#ff3c28;padding:14px 50px;text-decoration:none;font-weight:900;font-size:.85rem;letter-spacing:3px;text-transform:uppercase}
+.find-bar{background:#050505;padding:50px;display:flex;justify-content:center;gap:70px;text-align:center}
+.fi h4{color:#ff3c28;font-size:.6rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:8px}
+.fi p{color:#888;font-size:.9rem}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <div class="logo">SNIP<span>.</span><small>84 Nunnery Lane · York</small></div>
+  <ul><li><a href="#services">Services</a></li><li><a href="#hours">Hours</a></li><li><a href="#book">Book</a></li></ul>
+</nav>
+<div class="hero">
+  <div class="hero-bg" id="hbg"></div><div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="eyebrow" id="e1">York · 84 Nunnery Lane</div>
+    <h1 class="hero-h" id="e2">Sharp<br>cuts.<br><span>Every</span><br>time.</h1>
+    <p class="hero-p" id="e3">York's go-to barbershop on Nunnery Lane. Open 7 days a week — walk-ins welcome, no fuss.</p>
+    <div class="pills" id="e4"><span class="pill">84 Nunnery Lane</span><span class="pill">Open 7 Days</span><span class="pill">Walk-ins Welcome</span></div>
+    <a href="#services" class="cta" id="e5">See Prices</a>
+  </div>
+</div>
+<div class="services" id="services"><div class="wrap">
+  <div class="sec-hdr"><div class="label">What We Do</div><h2>Services & Prices</h2></div>
+  <div class="svc-grid">
+    <div class="svc" id="s1">
+      <div class="bar"></div>
+      <h3>Haircuts</h3>
+      <p>Precision scissors or clipper — clean results every single time, tailored to your head shape and style.</p>
+      <ul>
+        <li>Men's Cut <span class="p">£22</span></li>
+        <li>Skin Fade <span class="p">£26</span></li>
+        <li>Kids (under 12) <span class="p">£14</span></li>
+        <li>Student (with ID) <span class="p">£18</span></li>
+      </ul>
+    </div>
+    <div class="svc" id="s2">
+      <div class="bar"></div>
+      <h3>Beard</h3>
+      <p>Shape, line up, trim — or a full hot towel shave. Whatever your beard needs, we've got you.</p>
+      <ul>
+        <li>Beard Trim & Shape <span class="p">£12</span></li>
+        <li>Hot Towel Shave <span class="p">£18</span></li>
+        <li>Beard Line Up <span class="p">£8</span></li>
+        <li>Cut + Beard Combo <span class="p">£32</span></li>
+      </ul>
+    </div>
+  </div>
+</div></div>
+<div class="hours" id="hours"><div class="wrap">
+  <div class="sec-hdr"><div class="label">We're Open</div><h2>7 Days a Week</h2></div>
+  <div class="hrs">
+    <div class="hr" id="hr1"><h3>Monday – Saturday</h3><span class="t">9:00am – 6:00pm</span></div>
+    <div class="hr" id="hr2"><h3>Sunday</h3><span class="t">10:00am – 6:00pm</span></div>
+  </div>
+</div></div>
+<div class="cta-section" id="book">
+  <h2 id="ch">Ready for a fresh cut?</h2>
+  <p>Walk in or get in touch — we're on Nunnery Lane, York.</p>
+  <a href="mailto:snipbaber2023@gmail.com">Get In Touch</a>
+</div>
+<div class="find-bar">
+  <div class="fi"><h4>Address</h4><p>84 Nunnery Lane, York</p></div>
+  <div class="fi"><h4>Email</h4><p>snipbaber2023@gmail.com</p></div>
+  <div class="fi"><h4>Hours</h4><p>Mon–Sat 9–6 · Sun 10–6</p></div>
+</div>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.create({start:"top -80",onUpdate:()=>document.getElementById('nav').classList.add('scrolled'),onLeaveBack:()=>document.getElementById('nav').classList.remove('scrolled')});
+gsap.to("#hbg",{yPercent:40,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+gsap.timeline({delay:.3})
+  .to("#e1",{opacity:1,x:0,duration:.8,ease:"power3.out"})
+  .to("#e2",{opacity:1,x:0,duration:1.2,ease:"power3.out"},"-=.5")
+  .to("#e3",{opacity:1,x:0,duration:.8,ease:"power3.out"},"-=.6")
+  .to("#e4",{opacity:1,duration:.6},"-=.4")
+  .to("#e5",{opacity:1,y:0,duration:.6,ease:"back.out(1.4)"},"-=.3");
+["#s1","#s2"].forEach((id,i)=>gsap.to(id,{y:0,opacity:1,duration:.9,delay:i*.2,ease:"power3.out",scrollTrigger:{trigger:"#services",start:"top 60%"}}));
+["#hr1","#hr2"].forEach((id,i)=>gsap.to(id,{x:0,opacity:1,duration:.8,delay:i*.15,ease:"power2.out",scrollTrigger:{trigger:"#hours",start:"top 65%"}}));
+gsap.to("#ch",{scale:1,opacity:1,duration:1,ease:"back.out(1.4)",scrollTrigger:{trigger:".cta-section",start:"top 65%"}});
+</script>
+</body>
+</html>
